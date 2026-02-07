@@ -1,0 +1,68 @@
+<!-- ================= CAROUSEL ================= -->
+<section class="carousel">
+  <img [src]="banners[index]" alt="Banner">
+</section>
+
+<!-- ================= INFO ICONS ================= -->
+<section class="info">
+  <div class="info-card" *ngFor="let item of info">
+    <img [src]="item.icon" alt="icon">
+    <p class="info-number">{{ item.number }}</p>
+    <p class="info-text">{{ item.text }}</p>
+  </div>
+</section>
+
+<!-- ================= CA TEGORÍAS ================= -->
+<h2 class="section-title">EXPLORA NUESTRAS CATEGORÍAS</h2>
+
+<section class="categories">
+  <div class="category-card" *ngFor="let cat of categories">
+    <img [src]="cat.image" alt="categoria">
+    <span>{{ cat.name }}</span>
+  </div>
+</section>
+
+<button class="main-btn">VER TODAS LAS CATEGORÍAS &gt;</button>
+
+<!-- ================= PRODUCTOS ================= -->
+<h2 class="section-title small">PRODUCTOS MÁS VENDIDOS</h2>
+
+<section class="products">
+  <div class="product-card" *ngFor="let product of products">
+    <img [src]="product.image" alt="producto">
+    <p class="product-name">{{ product.name }}</p>
+    <p class="product-price">{{ product.price }}</p>
+  <button class="black-btn">
+  AGREGAR AL CARRITO
+</button>
+
+  </div>
+</section>
+
+<button class="main-btn">VER TODA LA COLECCIÓN &gt;</button>
+
+<!-- ================= PACKS ================= -->
+<h2 class="section-title small">ARMA TU PACK PERFECTO</h2>
+
+<section class="packs">
+  <div class="pack-card" *ngFor="let pack of packs">
+    
+    <img class="step" [src]="pack.step">
+
+    <h3>{{ pack.title }}</h3>
+
+    <p>{{ pack.text }}</p>
+
+    <img class="pack-img" [src]="pack.image">
+
+    <button class="pack-btn">
+      {{ pack.buttonText }}
+    </button>
+
+  </div>
+</section>
+
+<!-- Footer -->
+<app-footer></app-footer>
+
+

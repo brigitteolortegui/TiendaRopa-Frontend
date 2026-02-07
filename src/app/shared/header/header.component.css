@@ -1,0 +1,97 @@
+/* ================= HEADER ================= */
+.header {
+  background: #000000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 40px;
+  width: 100%;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+/* Logo principal: TRAP CLOSET */
+.logo {
+  font-family: 'Creepster', cursive;  /* 🔥 asegura que sea Creepster */
+  font-size: 64px;
+  color: #601C1D;
+  font-weight: normal; /* Creepster no tiene bold, normal funciona mejor */
+  letter-spacing: 1px; /* un pequeño espacio entre letras para estilizar */
+}
+
+/* Menú principal */
+.menu {
+  display: flex;
+  gap: 35px;
+}
+
+.menu a {
+  font-family: 'Inter', sans-serif;
+  font-size: 20px;
+  color: #601C1D;
+  text-decoration: none;
+  transition: color 0.3s, transform 0.2s;
+}
+
+.menu a:hover {
+  color: #ff6347;
+  transform: translateY(-2px);
+}
+
+/* Contenedor de iconos */
+.icons {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  margin-right: 19px;
+}
+
+/* Iconos */
+.icon {
+  width: 32px;
+  height: 32px;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.icon:hover {
+  transform: scale(1.1);
+}
+
+/* Nombre del usuario al lado del icono */
+.user-info {
+  font-family: 'Inter', sans-serif;
+  color: #fff;
+  font-size: 16px;
+}
+
+/* Buscador */
+.search-box {
+  display: flex;
+  align-items: center;
+  background: #111;
+  border: 1px solid #601C1D;
+  border-radius: 25px;
+  padding: 6px 14px;
+  width: 260px;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.search-box input {
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #ffffff;
+  font-size: 16px;
+  width: 100%;
+  font-family: 'Inter', sans-serif;
+}
+
+.search-box input::placeholder {
+  color: #888;
+}
+
+.search-box:focus-within {
+  border-color: #ff6347;
+  box-shadow: 0 0 8px rgba(255, 99, 71, 0.4);
+}

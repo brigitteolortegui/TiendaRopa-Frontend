@@ -1,0 +1,32 @@
+<link href="https://fonts.googleapis.com/css2?family=Creepster&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+
+<header class="header">
+  <div class="logo">TRAP CLOSET</div>
+
+  <nav class="menu">
+    <a routerLink="/home">INICIO</a>
+    <a href="#">NOSOTROS</a>
+    <a href="#">CATEGORÍA</a>
+    <a href="#">CONTÁCTANOS</a>
+  </nav>
+
+  <!-- Buscador -->
+  <div class="search-box">
+    <input type="text" placeholder="Buscar productos..." />
+    <img src="assets/img/ico_lupa.png" alt="Buscar" class="icon" />
+  </div>
+
+  <!-- Iconos -->
+  <div class="icons">
+    <!-- Carrito -->
+    <img src="assets/img/ico_carrito.png" class="icon" alt="Carrito">
+
+    <!-- Usuario -->
+    <img
+      src="assets/img/ico_usuario.png"
+      class="icon"
+      alt="Usuario"
+      [routerLink]="isLogged ? '/perfil' : '/login'"
+    >
+  </div>
+</header>
