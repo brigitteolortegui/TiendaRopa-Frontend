@@ -1,32 +1,90 @@
 <link href="https://fonts.googleapis.com/css2?family=Creepster&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 
 <header class="header">
-  <div class="logo">TRAP CLOSET</div>
-
-  <nav class="menu">
-    <a routerLink="/home">INICIO</a>
-    <a href="#">NOSOTROS</a>
-    <a href="#">CATEGORÍA</a>
-    <a href="#">CONTÁCTANOS</a>
-  </nav>
-
-  <!-- Buscador -->
-  <div class="search-box">
-    <input type="text" placeholder="Buscar productos..." />
-    <img src="assets/img/ico_lupa.png" alt="Buscar" class="icon" />
+  <!-- ✅ Logo clickeable que regresa al home -->
+  <div class="logo" routerLink="/cliente/home" style="cursor: pointer;">
+    TRAP CLOSET
   </div>
 
-  <!-- Iconos -->
+  <!-- ✅ Menú enrutado -->
+  <nav class="menu">
+    <a routerLink="/cliente/home" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+      INICIO
+    </a>
+    <a routerLink="/cliente/nosotros" routerLinkActive="active">
+      NOSOTROS
+    </a>
+    <!-- ✅ Dropdown de categorías -->
+    <div class="dropdown">
+      <a class="dropdown-toggle" (click)="toggleDropdown()">
+        CATEGORÍA
+        <span class="arrow">{{ dropdownOpen ? '▲' : '▼' }}</span>
+      </a>
+      
+      <!-- ✅ Menú desplegable de categorías -->
+      <div class="dropdown-menu" [class.show]="dropdownOpen">
+        <a 
+          *ngFor="let cat of categorias" 
+          [routerLink]="['/cliente/producto']"
+          [queryParams]="getCategoriaParams(cat)"
+          (click)="closeDropdown()">
+          {{ cat.nombreCategoria }}
+        </a>
+      </div>
+    </div>
+    <a routerLink="/cliente/contacto" routerLinkActive="active">
+      CONTÁCTANOS
+    </a>
+  </nav>
+
+  <!-- ✅ Buscador funcional -->
+  <div class="search-box">
+    <input 
+      type="text" 
+      placeholder="Buscar productos..." 
+      [(ngModel)]="searchTerm"
+      (keyup.enter)="buscarProductos()"
+      (input)="onSearchInput()"
+    />
+    <img 
+      src="assets/img/ico_lupa.png" 
+      alt="Buscar" 
+      class="icon search-icon"
+      (click)="buscarProductos()"
+    />
+    
+    <!-- ✅ Sugerencias de búsqueda en tiempo real -->
+    <div class="search-suggestions" *ngIf="sugerencias.length > 0 && searchTerm.length > 0">
+      <div 
+        class="suggestion-item" 
+        *ngFor="let sugerencia of sugerencias"
+        (click)="seleccionarSugerencia(sugerencia)">
+        <img 
+          [src]="sugerencia.imagenesUrl?.[0] || 'assets/img/productos/default-1.jpg'" 
+          [alt]="sugerencia.nombre"
+          class="suggestion-img">
+        <div class="suggestion-info">
+          <p class="suggestion-name">{{ sugerencia.nombre }}</p>
+          <p class="suggestion-price">S/ {{ sugerencia.precio.toFixed(2) }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ✅ Iconos -->
   <div class="icons">
     <!-- Carrito -->
-    <img src="assets/img/ico_carrito.png" class="icon" alt="Carrito">
+    <div class="icon-wrapper" routerLink="/cliente/carrito">
+      <img src="assets/img/ico_carrito.png" class="icon" alt="Carrito">
+      <!-- ✅ Badge de cantidad de items (opcional) -->
+      <span class="badge" *ngIf="cartItemCount > 0">{{ cartItemCount }}</span>
+    </div>
 
-    <!-- Usuario -->
     <img
-      src="assets/img/ico_usuario.png"
-      class="icon"
-      alt="Usuario"
-      [routerLink]="isLogged ? '/perfil' : '/login'"
-    >
+        src="assets/img/ico_usuario.png"
+        class="icon"
+        alt="Usuario"
+        [routerLink]="isLogged ? '/perfil' : '/login'"
+      >
   </div>
 </header>
