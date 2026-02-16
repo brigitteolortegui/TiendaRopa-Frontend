@@ -3,26 +3,37 @@
   <!-- Links superiores -->
   <div class="footer-links">
     <div class="left">
-      <a href="#">Nosotros</a>
+      <a routerLink="/cliente/nosotros">Nosotros</a>
       <span>|</span>
-      <a href="#">Servicios</a>
+      <a routerLink="/cliente/servicios">Servicios</a>
     </div>
 
     <div class="right">
-      <a href="#">Contacto</a>
+      <a routerLink="/cliente/contacto">Contacto</a>
       <span>|</span>
-      <a href="#">Productos</a>
+      <!-- ✅ ENRUTADO: Redirige a todos los productos -->
+      <a routerLink="/cliente/producto">Productos</a>
     </div>
   </div>
 
   <!-- Logo central -->
-  <div class="footer-logo">TRAP CLOSET</div>
+  <!-- ✅ AGREGADO: Logo clickeable que regresa al home -->
+  <div class="footer-logo" routerLink="/cliente/home" style="cursor: pointer;">
+    TRAP CLOSET
+  </div>
 
   <!-- Redes sociales -->
   <div class="social">
-    <img src="assets/img/ico_facebook.png" alt="Facebook" class="icon">
-    <img src="assets/img/ico_instagram.png" alt="Instagram" class="icon">
-    <img src="assets/img/ico_tiktok.png" alt="TikTok" class="icon">
+    <!-- ✅ AGREGADO: Enlaces a redes sociales reales -->
+    <a href="https://www.facebook.com/trapcloset" target="_blank" rel="noopener noreferrer">
+      <img src="assets/img/ico_facebook.png" alt="Facebook" class="icon">
+    </a>
+    <a href="https://www.instagram.com/trapcloset" target="_blank" rel="noopener noreferrer">
+      <img src="assets/img/ico_instagram.png" alt="Instagram" class="icon">
+    </a>
+    <a href="https://www.tiktok.com/@trapcloset" target="_blank" rel="noopener noreferrer">
+      <img src="assets/img/ico_tiktok.png" alt="TikTok" class="icon">
+    </a>
   </div>
 
-
+</footer>

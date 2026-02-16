@@ -12,34 +12,48 @@
   </div>
 </section>
 
-<!-- ================= CA TEGORÍAS ================= -->
+<!-- ================= CATEGORÍAS ================= -->
 <h2 class="section-title">EXPLORA NUESTRAS CATEGORÍAS</h2>
 
 <section class="categories">
-  <div class="category-card" *ngFor="let cat of categories">
-    <img [src]="cat.image" alt="categoria">
+  <!-- ✅ CORREGIDO: Manejo especial para "Packs" -->
+  <div class="category-card" 
+       *ngFor="let cat of categories"
+       (click)="navegarCategoria(cat)">
+    <img [src]="cat.image" [alt]="cat.name">
     <span>{{ cat.name }}</span>
   </div>
 </section>
 
-<button class="main-btn">VER TODAS LAS CATEGORÍAS &gt;</button>
+<button class="main-btn" routerLink="/cliente/producto">
+  VER TODAS LAS CATEGORÍAS &gt;
+</button>
 
 <!-- ================= PRODUCTOS ================= -->
-<h2 class="section-title small">PRODUCTOS MÁS VENDIDOS</h2>
+<h2 class="section-title small">NUESTROS PACKS MÁS POPULARES</h2>
 
 <section class="products">
   <div class="product-card" *ngFor="let product of products">
-    <img [src]="product.image" alt="producto">
-    <p class="product-name">{{ product.name }}</p>
-    <p class="product-price">{{ product.price }}</p>
-  <button class="black-btn">
-  AGREGAR AL CARRITO
-</button>
-
+    <!-- ✅ CORREGIDO: Manejo de error de imagen -->
+    <img 
+      [src]="product.imagenesUrl?.[0] || 'assets/img/productos/default-1.jpg'" 
+      [alt]="product.nombre"
+      [routerLink]="['/cliente/producto', product.idProducto]"
+      (error)="onImageError($event)"
+      style="cursor: pointer;">
+    
+    <p class="product-name">{{ product.nombre }}</p>
+    <p class="product-price">S/ {{ product.precio.toFixed(2) }}</p>
+    
+    <button class="black-btn" [routerLink]="['/cliente/producto', product.idProducto]">
+      AGREGAR AL CARRITO
+    </button>
   </div>
 </section>
 
-<button class="main-btn">VER TODA LA COLECCIÓN &gt;</button>
+<button class="main-btn" routerLink="/cliente/producto">
+  VER TODA LA COLECCIÓN &gt;
+</button>
 
 <!-- ================= PACKS ================= -->
 <h2 class="section-title small">ARMA TU PACK PERFECTO</h2>
@@ -55,7 +69,9 @@
 
     <img class="pack-img" [src]="pack.image">
 
-    <button class="pack-btn">
+    <button class="pack-btn" 
+            [routerLink]="['/cliente/producto']"
+            [queryParams]="{ categoria: pack.categoriaId }">
       {{ pack.buttonText }}
     </button>
 
@@ -64,5 +80,3 @@
 
 <!-- Footer -->
 <app-footer></app-footer>
-
-
